@@ -1,0 +1,53 @@
+/* Great Ball */
+.balloon.great {
+  background: linear-gradient(to bottom, #1e90ff 50%, white 50%);
+}
+.balloon.great::before {
+  background: red;
+}
+
+/* Ultra Ball */
+.balloon.ultra {
+  background: linear-gradient(to bottom, black 50%, yellow 50%);
+}
+.balloon.ultra::before {
+  background: yellow;
+}
+
+/* Master Ball */
+.balloon.master {
+  background: linear-gradient(to bottom, purple 50%, white 50%);
+}
+.balloon.master::before {
+  background: pink;
+}
+.pokemon {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+.pokemon:hover {
+  transform: scale(1.2) rotate(5deg);
+  filter: drop-shadow(0 0 10px #ff99ff);
+}
+.speech-bubble {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #4b0082;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #4b0082;
+  white-space: nowrap;
+  animation: floatUp 2s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+}
+

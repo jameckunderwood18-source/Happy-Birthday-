@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amare ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: white;
+    overflow: hidden;
+    text-align: center;
+    color: #4b0082;
+}
+
+/* Background Pokémon */
+.bg-img {
+    position: absolute;
+    width: 120px;
+    opacity: 0.12;
+    animation: bounce 6s infinite ease-in-out;
+    pointer-events: none;
+}
+.sylveon { top: 20px; left: 20px; }
+.vulpix { bottom: 40px; left: 60px; }
+.eevee { top: 80px; right: 40px; }
+.ninetales { bottom: 120px; right: 80px; }
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Glow text */
+.open-text {
+    position: absolute;
+    top: 80px;
+    width: 100%;
+    font-size: 24px;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d, 0 0 25px #c77dff;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow { from {opacity:0.6;} to {opacity:1;} }
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 330px;
+    height: 220px;
+    background: #9d4edd;
+    margin: 150px auto;
+    cursor: pointer;
+    border-radius: 12px;
+}
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #7b2cbf;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+.envelope.open .flap { transform: rotateX(180deg); }
+
+/* Card */
+.card {
+    position: absolute;
+    top: 20px; left: 15px;
+    width: 300px; height: 260px;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    transition: transform 0.8s ease 0.8s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.envelope.open .card { transform: translateY(-100px); }
+
+.hidden-message {
+    font-size: 16px;
+    color: #4b0082;
+    line-height: 1.4;
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #ff99ff;
+    border-radius: 50%;
+    animation: sparkle 1s ease-out forwards;
+}
+@keyframes sparkle {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+/* Poké Ball Balloons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, red 50%, white 50%);
+    border: 3px solid black;
+    animation: float 6s infinite ease-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.balloon::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: white;
+    border: 2px solid black;
+    border-radius: 50%;
+    position: absolute;
+}
+@keyframes float { 100% { transform: translateY(-800px); } }
+</style>
+</head>
+<body>
+
+<!-- Background Pokémon -->
+<img src="https://img.pokemondb.net/artwork/sylveon.jpg" alt="Sylveon" class="bg-img sylveon">
+<img src="https://img.pokemondb.net/artwork/vulpix-alolan.jpg" alt="Alolan Vulpix" class="bg-img vulpix">
+<img src="https://img.pokemondb.net/artwork/eevee.jpg" alt="Eevee" class="bg-img eevee">
+<img src="https://img.pokemondb.net/artwork/ninetales.jpg" alt="Ninetales" class="bg-img ninetales">
+
+<div class="open-text">Tap to Open 💌</div>
+
+<!-- SoundCloud Embed -->
+<iframe id="musicPlayer" width="100%" height="120" 
+    scrolling="no" frameborder="no" 
+    allow="autoplay" 
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/girlset/tweak&color=%23ff5500&auto_play=false">
+</iframe>
+
+<div class="envelope" onclick="openEnvelope(this)">
+  <div class="flap"></div>
+  <div class="card">
+    <div class="hidden-message" id="message"></div>
+  </div>
+</div>
+
+<script>
+const text = `Happy Birthday my love ❤️
+
+I hope you enjoy your special day because you truly deserve all the good things in the world.  
+You make my life brighter just by being in it, and I’m so grateful for you every day.  
+
+I love you always 💕`;
+
+let messageTyped = false;
+
+function typeWriter(el, text, i = 0) {
+  if (i < text.length) {
+    el.innerHTML += text.charAt(i);
+    setTimeout(() => typeWriter(el, text, i + 1), 30);
+  }
+}
+
+function openEnvelope(el) {
+  el.classList.add("open");
+  document.querySelector(".open-text").style.display = "none";
+
+  if (!messageTyped) {
+    setTimeout(() => {
+      typeWriter(document.getElementById("message"), text);
+    }, 800);
+    messageTyped = true;
+  }
+
+  createForegroundPokemon();
+  createSparkles();
+  createBalloons();
+
+  // Autoplay SoundCloud after click
+  const player = document.getElementById("musicPlayer");
+  if (player) {
+    let src = player.src;
+    if (src.includes("auto_play=false")) {
+      player.src = src.replace("auto_play=false", "auto_play=true");
+    } else if (!src.includes("auto_play=true")) {
+      player.src += "&auto_play=true";
+    }
+  }
+}
+
+/* Foreground Pokémon */
+function createForegroundPokemon() {
+  const pokemon = [
+    {url:"https://img.pokemondb.net/artwork/pikachu.jpg", alt:"Pikachu"},
+    {url:"https://img.pokemondb.net/artwork/jigglypuff.jpg", alt:"Jigglypuff"},
+    {url:"https://img.pokemondb.net/artwork/charmander.jpg", alt:"Charmander"}
+  ];
+
+  for (let i = 0; i < pokemon.length; i++) {
+    let img = document.createElement("img");
+    img.src = pokemon[i].url;
+    img.alt = pokemon[i].alt;
+    img.style.position = "absolute";
+    img.style.bottom = "20px";
+    img.style.left = `calc(${(i+1) * 25}% - 50px)`;
+    img.style.width = "100px";
+    document.body.appendChild(img);
+  }
+}
+
+/* Sparkles */
+function createSparkles() {
+  const envelope = document.querySelector(".envelope");
+  const rect = envelope.getBoundingClientRect();
+  const centerX = rect.left + rect.width/2;
+  const centerY = rect.top + rect.height/2;
+
+  for (let i = 0; i < 30; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = centerX + "px";
+    s.style.top = centerY + "px";
+    s.style.setProperty('--x', (Math.random()*200-100)+"px");
+    s.style.setProperty('--y', (Math.random()*200-100)+"px");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+}
+
+/* Poké Ball Balloons */
+function createBalloons() {
+  for (let i=0;i<12;i++) {
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(b);
+  }
+}
+</script>
+
+</body>
+</html>
